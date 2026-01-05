@@ -6,7 +6,7 @@ Install in Open edX environment with: pip install -e .
 from setuptools import setup, find_packages
 
 setup(
-    name='redfid-oauth2',
+    name='redfid_oauth2',
     version='1.0.0',
     description='Custom OAuth2 backend for RedFID API integration with Open edX',
     author='RedFID Team',

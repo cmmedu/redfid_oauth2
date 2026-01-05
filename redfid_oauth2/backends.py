@@ -123,4 +123,35 @@ class RedFIDOAuth2(BaseOAuth2):
         Uses 'sub' (subject) from userinfo response, or falls back to email.
         """
         return response.get('sub') or details.get('email') or response.get('email')
+    
+    def do_auth(self, access_token, *args, **kwargs):
+        """
+        Override do_auth to add username to kwargs before authenticate() is called.
+        This is required because ratelimitbackend expects 'username' in the credentials.
+        
+        The flow is:
+        1. do_auth is called with access_token
+        2. It calls self.strategy.authenticate(*args, **kwargs)
+        3. Django's authenticate() iterates through all backends
+        4. ratelimitbackend tries to access kwargs['username'] and fails if not present
+        
+        By fetching user data here and adding username to kwargs, we ensure
+        ratelimitbackend can handle the authentication properly.
+        """
+        # Fetch user data to extract username
+        user_data = self.user_data(access_token, *args, **kwargs)
+        
+        # Extract username - prefer preferred_username, then username, then email
+        username = (
+            user_data.get('preferred_username') or 
+            user_data.get('username') or 
+            user_data.get('email', '')
+        )
+        
+        # Add username to kwargs so it's available when authenticate() is called
+        if username:
+            kwargs['username'] = username
+        
+        # Call parent's do_auth which will call strategy.authenticate() with updated kwargs
+        return super().do_auth(access_token, *args, **kwargs)
 
