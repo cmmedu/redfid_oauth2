@@ -69,8 +69,11 @@ class RedFIDOAuth2(BaseOAuth2):
         """
         url = self.setting('USERINFO_URL', default=None)
         if not url:
-            # Fallback: try to construct from authorization URL
-            auth_url = self.authorization_url()
+            # Fallback: try to construct from authorization URL. Read the
+            # setting directly rather than calling self.authorization_url(),
+            # which raises its own ValueError when unset -- that would mask
+            # the USERINFO_URL-specific error below.
+            auth_url = self.setting('AUTHORIZATION_URL', default=None)
             if auth_url:
                 base_url = auth_url.split('/oauth2/authorize')[0]
                 url = f"{base_url}/oauth2/userinfo"
