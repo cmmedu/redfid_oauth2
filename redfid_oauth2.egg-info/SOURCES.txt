@@ -1,7 +1,9 @@
 README.md
+setup.cfg
 setup.py
 redfid_oauth2/__init__.py
 redfid_oauth2/backends.py
+redfid_oauth2/tests.py
 redfid_oauth2.egg-info/PKG-INFO
 redfid_oauth2.egg-info/SOURCES.txt
 redfid_oauth2.egg-info/dependency_links.txt

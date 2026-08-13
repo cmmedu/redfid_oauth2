@@ -1,11 +1,10 @@
-Metadata-Version: 2.4
+Metadata-Version: 1.2
 Name: redfid-oauth2
 Version: 1.0.0
 Summary: Custom OAuth2 backend for RedFID API integration with Open edX
+Home-page: UNKNOWN
 Author: RedFID Team
+License: UNKNOWN
+Description: UNKNOWN
+Platform: UNKNOWN
 Requires-Python: >=3.8
-Requires-Dist: social-auth-core>=4.0.0
-Dynamic: author
-Dynamic: requires-dist
-Dynamic: requires-python
-Dynamic: summary
